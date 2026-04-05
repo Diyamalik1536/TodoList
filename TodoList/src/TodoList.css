@@ -1,0 +1,133 @@
+body{
+  background-color: #020631;
+}
+.todo{
+  width: 280px;
+  height: 360px;
+  padding : 20px;
+  margin-top: 50px;
+  margin-left: 360px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  border:2px solid white;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+  color:white;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  display:flex;
+  flex-direction: column;
+}
+.Add{
+  background-color: #6f72ff;
+  width:30px;
+  height:30px;
+  border-radius: 50%;
+  margin-left: 9px;
+  
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:10px;
+  padding: 10px;
+  margin: 8px 0;
+  justify-content: space-between;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+
+  transition: 0.3s;
+}
+
+li:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+    
+
+input {
+  background-color: rgba(212, 172, 255, 0.08);
+  border-radius: 2px;
+  margin-bottom: 5px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+
+.Delete{
+    margin-left: 10px;
+    background-color: #6f72ff;
+    border: none;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.completed{
+    text-decoration: line-through;
+    color:gray;
+    opacity:0.7;
+}
+.checkmark {
+  width: 22px;
+  height: 22px;
+  background-color: #eee;
+  border-radius: 6px;
+  display: inline-block;
+  position: relative;
+  transition: all 0.25s ease;
+}
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+.custom-checkbox input:checked + .checkmark {
+  background-color: #22c55e;
+}
+
+/* Tick */
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show tick when checked */
+.custom-checkbox input:checked + .checkmark::after {
+  display: block;
+}
+.custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Tick shape */
+.checkmark::after {
+  left: 7px;
+  top: 3px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.custom-checkbox input:checked + .checkmark::after {
+  animation: tick 0.2s ease;
+}
+@keyframes tick {
+  0% {
+    transform: scale(0) rotate(45deg);
+  }
+  100% {
+    transform: scale(1) rotate(45deg);
+  }
+}
